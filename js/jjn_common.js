@@ -1,5 +1,6 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 公共脚本：接口请求封装、登录态管理、底部导航高亮、滚动监听（吸顶+返回顶部）
  */
 'use strict';
@@ -7,7 +8,7 @@
 // ---------- 统一接口请求封装（fetch + 统一响应格式处理） ----------
 const jjnApi = {
   BASE: 'http://localhost:3000',
-  // 携带 token 的请求入口
+  // 主要功能：携带 token 的统一请求入口，自动处理 401 清除本地登录态
   async request(path, options = {}) {
     const token = localStorage.getItem('jjn_token');
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
@@ -21,9 +22,13 @@ const jjnApi = {
     }
     return json;
   },
+  // 主要功能：发送 GET 请求
   get(path) { return this.request(path); },
+  // 主要功能：发送 POST 请求（JSON 序列化请求体）
   post(path, body) { return this.request(path, { method: 'POST', body: JSON.stringify(body || {}) }); },
+  // 主要功能：发送 PUT 请求（JSON 序列化请求体）
   put(path, body) { return this.request(path, { method: 'PUT', body: JSON.stringify(body || {}) }); },
+  // 主要功能：发送 DELETE 请求
   del(path) { return this.request(path, { method: 'DELETE' }); }
 };
 
@@ -46,24 +51,24 @@ const jjnAuth = {
 };
 
 // ---------- 工具函数 ----------
-// HTML 转义，防止 XSS
+// 主要功能：HTML 转义，防止 XSS
 function jjnEsc(str) {
   return String(str ?? '').replace(/[&<>"']/g, m =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
-// 渲染星级
+// 主要功能：根据评分渲染 5 星字符串（实心+空心）
 function jjnStars(rating) {
   const full = Math.round(rating);
   return '★'.repeat(full) + '☆'.repeat(5 - full);
 }
-// 截取时间
+// 主要功能：截取时间字符串到分钟（去掉秒）
 function jjnDate(str) { return (str || '').slice(0, 16); }
-// 获取 URL 参数（详情页 URL 传参核心）
+// 主要功能：获取 URL 查询参数（详情页 URL 传参核心）
 function jjnQuery(name) {
   return new URLSearchParams(location.search).get(name);
 }
 
-// ---------- 底部导航高亮 ----------
+// 主要功能：底部导航高亮，并按登录态设置页头用户入口链接
 function jjnInitTabbar() {
   document.querySelectorAll('.jjn_tabbar_item').forEach(a => {
     const href = a.getAttribute('href');
@@ -75,7 +80,7 @@ function jjnInitTabbar() {
   if (userLink) userLink.setAttribute('href', jjnAuth.isLogin ? 'profile.html' : 'login.html');
 }
 
-// ---------- 滚动监听效果：页头吸顶阴影 + 返回顶部按钮 ----------
+// 主要功能：滚动监听，页头吸顶加阴影 + 控制返回顶部按钮显隐
 function jjnInitScroll() {
   const header = document.querySelector('.jjn_header');
   const backTop = document.getElementById('jjnBackTop');
@@ -89,7 +94,7 @@ function jjnInitScroll() {
   }
 }
 
-// ---------- 轮播图组件（自动播放 + 指示点 + 手势） ----------
+// 主要功能：轮播图组件（自动播放 + 指示点 + 触摸手势）
 function jjnCarousel(wrapEl, dotsEl, imgs) {
   if (!wrapEl || !imgs.length) return { stop() {} };
   let idx = 0, timer = null;
@@ -100,11 +105,13 @@ function jjnCarousel(wrapEl, dotsEl, imgs) {
       dot.addEventListener('click', () => { jjnGo(i); jjnRestart(); });
     });
   }
+  // 主要功能：切换到指定索引的轮播图并同步指示点状态
   function jjnGo(i) {
     idx = (i + imgs.length) % imgs.length;
     wrapEl.style.transform = `translateX(-${idx * 100}%)`;
     if (dotsEl) dotsEl.querySelectorAll('span').forEach((d, k) => d.classList.toggle('jjn_on', k === idx));
   }
+  // 主要功能：重置 3 秒自动播放定时器
   function jjnRestart() {
     clearInterval(timer);
     timer = setInterval(() => jjnGo(idx + 1), 3000);
@@ -120,7 +127,7 @@ function jjnCarousel(wrapEl, dotsEl, imgs) {
   return { stop: () => clearInterval(timer) };
 }
 
-// ---------- 店铺卡片 HTML ----------
+// 主要功能：生成大众点评式店铺卡片 HTML（mini 模式用于双列宫格）
 function jjnShopCard(s, mini = false) {
   return `
   <li class="jjn_shop_item" style="animation-delay:${Math.random() * 0.2}s">
@@ -143,7 +150,7 @@ function jjnShopCard(s, mini = false) {
   </li>`;
 }
 
-// ---------- 评论 HTML ----------
+// 主要功能：生成单条评论 HTML（头像首字母 + 星级 + 内容 + 时间）
 function jjnCommentItem(c) {
   return `
   <li class="jjn_comment_item">
@@ -156,7 +163,7 @@ function jjnCommentItem(c) {
   </li>`;
 }
 
-// ---------- 通用初始化 ----------
+// 主要功能：页面加载后初始化底部导航高亮与滚动监听
 document.addEventListener('DOMContentLoaded', () => {
   jjnInitTabbar();
   jjnInitScroll();

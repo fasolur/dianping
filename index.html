@@ -1,23 +1,33 @@
-<!-- 姓名：冀佳宁  学号：24002120625  时间：2026-12 -->
+<!--
+  作者：冀佳宁
+  学号：24002120625
+  建立时间：2026-12-02
+  使用大模型：GLM（Trae 内置）
+  功能名称：觅食点评首页（高保真还原大众点评移动端）
+-->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>觅食点评 - 首页</title>
   <link rel="stylesheet" href="css/jjn.css">
 </head>
 <body class="jjn_body">
-  <!-- 页头 -->
+  <!-- 页头：大众点评式黄色渐变搜索头 -->
   <header class="jjn_header" id="jjnHeader">
     <div class="jjn_header_top">
-      <div class="jjn_city">大连</div>
+      <div class="jjn_city" id="jjnCityBtn">大连<svg class="jjn_icon jjn_icon_down"><use href="fonts/jjn_icons.svg#jjn-down"></use></svg></div>
       <div class="jjn_search_box" id="jjnSearchBox">
         <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-search"></use></svg>
-        <input type="text" id="jjnHomeSearch" placeholder="搜索店铺 / 美食" readonly>
+        <span class="jjn_search_ph">搜店铺 / 美食</span>
+        <span class="jjn_search_cam">
+          <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-camera"></use></svg>
+        </span>
       </div>
       <a href="login.html" class="jjn_header_user" id="jjnHeaderUser">
         <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-user"></use></svg>
+        <span>我的</span>
       </a>
     </div>
     <canvas id="jjnCanvas"></canvas>
@@ -25,8 +35,8 @@
 
   <!-- 主体 -->
   <main class="jjn_main">
-    <!-- 分类导航 -->
-    <nav class="jjn_category_nav" id="jjnCategoryNav">
+    <!-- 分类宫格：2行5列（大众点评样式） -->
+    <nav class="jjn_cate_wrap">
       <ul class="jjn_category_list" id="jjnCategoryList"></ul>
     </nav>
 
@@ -36,7 +46,16 @@
       <div class="jjn_banner_dots" id="jjnBannerDots"></div>
     </section>
 
-    <!-- tab 选项卡：推荐 / 热销 / 好评 -->
+    <!-- 大连美食榜：横滑榜单卡片（大众点评榜单样式，1/2/3名角标） -->
+    <section class="jjn_section jjn_rank_section">
+      <div class="jjn_section_head">
+        <h2 class="jjn_section_title">大连美食榜</h2>
+        <a href="list.html?sort=rating" class="jjn_section_more">全部榜单 ›</a>
+      </div>
+      <div class="jjn_rank_scroll" id="jjnRankScroll"></div>
+    </section>
+
+    <!-- 猜你喜欢：点评式店铺卡片流 -->
     <section class="jjn_section">
       <div class="jjn_tabs" id="jjnHomeTabs">
         <span class="jjn_tab jjn_active" data-jjn-tab="hot">热销榜</span>
