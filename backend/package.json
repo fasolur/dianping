@@ -1,0 +1,13 @@
+{
+  "name": "jjn-dianping-backend",
+  "version": "1.0.0",
+  "description": "觅食点评后端服务 - 冀佳宁 24002120625 - 高级网页设计I三级项目",
+  "main": "jjn_server.js",
+  "scripts": {
+    "start": "node jjn_server.js",
+    "initdb": "node jjn_db.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
