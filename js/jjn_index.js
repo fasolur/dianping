@@ -72,7 +72,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (tabs && shopList) {
     const jjnLoadTab = async sort => {
       const res = await jjnApi.get(`/api/shops/list?sort=${sort}&size=6`);
-      if (res.code === 0) shopList.innerHTML = res.data.list.map(s => jjnShopCard(s)).join('');
+      // 双列卡片流（大众点评首页样式）
+      if (res.code === 0) shopList.innerHTML = res.data.list.map(s => jjnShopCard(s, true)).join('');
     };
     jjnLoadTab('hot');
     tabs.querySelectorAll('.jjn_tab').forEach(tab => {

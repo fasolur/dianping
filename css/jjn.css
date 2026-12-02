@@ -29,6 +29,12 @@ body.jjn_body {
   font-size: 14px;
   line-height: 1.5;
   padding-bottom: 60px;
+  /* 手机端：限宽居中，桌面浏览器打开也保持手机视口效果 */
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  min-height: 100vh;
+  position: relative;
 }
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
@@ -65,8 +71,11 @@ input, textarea, select { font-family: inherit; font-size: inherit; outline: non
 }
 .jjn_search_box input { flex: 1; background: none; }
 .jjn_search_ph { flex: 1; }
-.jjn_search_cam { display: flex; align-items: center; color: var(--jjn-text3); }
-.jjn_search_cam .jjn_icon { width: 20px; height: 20px; }
+/* 搜索按钮：点评首页橙色按钮样式 */
+.jjn_search_btn {
+  background: #ff6633; color: #fff; font-weight: 600;
+  border-radius: 14px; padding: 4px 14px; font-size: 13px;
+}
 .jjn_header_user {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
   color: var(--jjn-text); font-size: 11px;
@@ -319,7 +328,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; outline: non
 
 /* 收藏悬浮按钮 */
 .jjn_fav_btn {
-  position: fixed; right: 14px; bottom: 80px; z-index: 99;
+  position: fixed; right: max(14px, calc(50% - 226px)); bottom: 80px; z-index: 99;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   width: 52px; height: 52px; border-radius: 50%;
   background: var(--jjn-white); color: var(--jjn-text3);
@@ -417,7 +426,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; outline: non
 
 /* ---------- 返回顶部 ---------- */
 .jjn_backtop {
-  position: fixed; right: 14px; bottom: 140px; z-index: 98;
+  position: fixed; right: max(14px, calc(50% - 226px)); bottom: 140px; z-index: 98;
   width: 40px; height: 40px; border-radius: 50%;
   background: var(--jjn-white); color: var(--jjn-text2);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
@@ -432,7 +441,8 @@ input, textarea, select { font-family: inherit; font-size: inherit; outline: non
 
 /* ---------- 底部导航 ---------- */
 .jjn_tabbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; z-index: 100;
   display: flex; background: var(--jjn-white);
   border-top: 1px solid var(--jjn-line);
   padding: 6px 0 max(6px, env(safe-area-inset-bottom));
