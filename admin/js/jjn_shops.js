@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 店铺管理脚本：列表/搜索/分页/新增/编辑/删除（调用后台接口，需管理员 token）
  */
 'use strict';
 
+// 主要功能：初始化店铺管理——分类下拉、列表加载、搜索分页、新增编辑删除
 document.addEventListener('DOMContentLoaded', () => {
   const tbody = document.getElementById('jjnTableBody');
   const pagerInfo = document.getElementById('jjnPageInfo');
@@ -16,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('jjnShopForm');
   const formErr = document.getElementById('jjnShopFormErr');
 
-  // ---------- 加载分类（表单下拉用） ----------
+  // 主要功能：加载分类数据填充表单下拉框
   async function jjnLoadCategories() {
     const res = await jjnApi.get('/api/admin/categories');
     if (res.code === 0) {
@@ -26,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ---------- 列表 ----------
+  // 主要功能：按关键词和页码请求店铺列表并渲染表格与分页
   async function jjnLoad() {
     const res = await jjnApi.get(`/api/admin/shops?kw=${encodeURIComponent(state.kw)}&page=${state.page}&size=${state.size}`);
     if (res.code === 401 || res.code === 403) return (location.href = '../login.html');
@@ -65,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('jjnPrevPage').addEventListener('click', () => { state.page--; jjnLoad(); });
   document.getElementById('jjnNextPage').addEventListener('click', () => { state.page++; jjnLoad(); });
 
-  // ---------- 弹窗控制 ----------
+  // 主要功能：打开弹窗——新增时清空表单，编辑时回填店铺数据
   function jjnOpenModal(shop) {
     editId = shop ? shop.id : 0;
     modalTitle.textContent = shop ? '编辑店铺' : '新增店铺';
@@ -83,12 +85,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('jjnShopIntro').value = shop?.intro || '';
     modalMask.classList.add('jjn_show');
   }
+  // 主要功能：关闭新增/编辑弹窗
   function jjnCloseModal() { modalMask.classList.remove('jjn_show'); }
   document.getElementById('jjnAddBtn').addEventListener('click', () => jjnOpenModal(null));
   document.getElementById('jjnModalCancel').addEventListener('click', jjnCloseModal);
   modalMask.addEventListener('click', e => { if (e.target === modalMask) jjnCloseModal(); });
 
-  // ---------- 保存（新增/编辑） ----------
+  // 主要功能：提交店铺表单——校验后按 editId 决定调用新增或编辑接口
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = document.getElementById('jjnShopName').value.trim();
@@ -122,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ---------- 编辑/删除（事件委托） ----------
+  // 主要功能：表格内编辑/删除按钮的事件委托处理
   tbody.addEventListener('click', async e => {
     const editBtn = e.target.closest('[data-jjn-edit]');
     const delBtn = e.target.closest('[data-jjn-del]');

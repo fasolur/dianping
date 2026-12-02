@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 详情页脚本：URL 传参取 id -> 调用详情接口渲染；图册轮播、评价、收藏
  */
 'use strict';
 
+// 主要功能：加载店铺详情、图册轮播、收藏切换、评价列表与发布、相关推荐
 document.addEventListener('DOMContentLoaded', async () => {
   // ---------- 核心：URL 传参取 id（如 detail.html?id=3） ----------
   const shopId = +(jjnQuery('id') || 0);
@@ -52,6 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       jjnRenderFav();
     }
   }
+  // 主要功能：按收藏状态切换悬浮按钮样式与文字
   function jjnRenderFav() {
     favBtn.classList.toggle('jjn_faved', favorited);
     favBtn.querySelector('span').textContent = favorited ? '已收藏' : '收藏';
@@ -72,6 +75,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // ---------- 评价列表 ----------
   const cmtList = document.getElementById('jjnDetailComments');
+  // 主要功能：加载当前店铺评价列表并渲染（含空态提示）
   async function jjnLoadComments() {
     const c = await jjnApi.get(`/api/comments?shopId=${shopId}&size=20`);
     if (c.code === 0) {

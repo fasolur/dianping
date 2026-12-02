@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 收藏页脚本：调用收藏列表接口渲染（需登录）
  */
 'use strict';
 
+// 主要功能：加载并渲染当前用户收藏列表，未登录时引导去登录页
 document.addEventListener('DOMContentLoaded', async () => {
   const listEl = document.getElementById('jjnFavList');
   const emptyEl = document.getElementById('jjnFavEmpty');

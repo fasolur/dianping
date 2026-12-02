@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 仪表盘脚本：统计卡片 + ECharts 图表（数据全部来自 /api/admin/stat/overview 接口）
  */
 'use strict';
 
+// 主要功能：加载统计接口数据，渲染统计卡片和 4 张 ECharts 图表
 document.addEventListener('DOMContentLoaded', async () => {
   const res = await jjnApi.get('/api/admin/stat/overview');
   if (res.code !== 0) return;

@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 搜索页脚本：搜索接口调用 + localStorage 搜索历史（本地存储效果）
  */
 'use strict';
 
+// 主要功能：初始化搜索页——搜索历史渲染、执行搜索、URL 带参自动搜索
 document.addEventListener('DOMContentLoaded', () => {
   const input = document.getElementById('jjnSearchInput');
   const goBtn = document.getElementById('jjnSearchGo');
@@ -13,9 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- 搜索历史（localStorage） ----------
   const JJN_HISTORY_KEY = 'jjn_search_history';
+  // 主要功能：从 localStorage 读取搜索历史（最多 8 条）
   const jjnGetHistory = () => {
     try { return JSON.parse(localStorage.getItem(JJN_HISTORY_KEY)) || []; } catch (e) { return []; }
   };
+  // 主要功能：保存搜索关键词到 localStorage（去重置顶，最多 8 条）
   const jjnSaveHistory = kw => {
     let arr = jjnGetHistory().filter(k => k !== kw);
     arr.unshift(kw);
@@ -24,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const historyTags = document.getElementById('jjnHistoryTags');
+  // 主要功能：渲染搜索历史标签区，无历史时隐藏整个区块
   function jjnRenderHistory() {
     const arr = jjnGetHistory();
     document.getElementById('jjnHistorySection').style.display = arr.length ? '' : 'none';
@@ -42,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   jjnRenderHistory();
 
   // ---------- 执行搜索（防抖：输入后回车或点按钮触发） ----------
+  // 主要功能：执行搜索——保存历史、调用搜索接口、渲染结果或空态
   async function jjnDoSearch() {
     const kw = input.value.trim();
     if (!kw) return;

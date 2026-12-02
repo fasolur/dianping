@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 注册页脚本：用户名/密码/手机号正则校验 + 注册接口
  */
 'use strict';
 
+// 主要功能：初始化注册表单——失焦校验、确认密码一致性、提交注册
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('jjnRegisterForm');
   const JJN_RULES = {
@@ -12,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phone: { re: /^1[3-9]\d{9}$/, msg: '手机号格式不正确', optional: true }
   };
 
+  // 主要功能：按正则规则校验单个输入框并回显错误提示
   function jjnValidate(id, ruleKey) {
     const input = document.getElementById(id);
     const errEl = document.getElementById(id + 'Err');
@@ -30,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // 主要功能：提交注册——全部校验通过后调用注册接口，成功跳转登录页
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const ok1 = jjnValidate('jjnRegName', 'username');

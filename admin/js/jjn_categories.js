@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 分类管理脚本：列表/搜索/新增/编辑/删除
  */
 'use strict';
 
+// 主要功能：初始化分类管理——列表分页、搜索、新增编辑删除
 document.addEventListener('DOMContentLoaded', () => {
   const tbody = document.getElementById('jjnTableBody');
   const state = { kw: '', page: 1 };
@@ -17,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 分类数据一次性返回（数量少），前端本地分页展示
   let allCats = [];
 
+  // 主要功能：请求全部分类并做前端本地分页渲染表格
   async function jjnLoad() {
     const res = await jjnApi.get(`/api/admin/categories?kw=${encodeURIComponent(state.kw)}`);
     if (res.code !== 0) return;
@@ -51,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('jjnPrevPage').addEventListener('click', () => { state.page--; jjnLoad(); });
   document.getElementById('jjnNextPage').addEventListener('click', () => { state.page++; jjnLoad(); });
 
-  // 弹窗
+  // 主要功能：打开弹窗——新增时清空表单，编辑时回填分类数据
   function jjnOpenModal(cat) {
     editId = cat ? cat.id : 0;
     modalTitle.textContent = cat ? '编辑分类' : '新增分类';
@@ -64,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('jjnModalCancel').addEventListener('click', () => modalMask.classList.remove('jjn_show'));
   modalMask.addEventListener('click', e => { if (e.target === modalMask) modalMask.classList.remove('jjn_show'); });
 
+  // 主要功能：提交分类表单——按 editId 决定调用新增或编辑接口
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = document.getElementById('jjnCategoryName').value.trim();
@@ -80,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // 主要功能：表格内编辑/删除按钮的事件委托处理
   tbody.addEventListener('click', async e => {
     const editBtn = e.target.closest('[data-jjn-edit]');
     const delBtn = e.target.closest('[data-jjn-del]');

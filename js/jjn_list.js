@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 列表页脚本：分类筛选 tab、排序、分页（数据驱动渲染）
  */
 'use strict';
 
+// 主要功能：初始化列表页状态（分类/排序/分页）并绑定交互后重新加载列表
 document.addEventListener('DOMContentLoaded', async () => {
   const filterTabs = document.getElementById('jjnFilterTabs');
   const sortBar = document.getElementById('jjnSortBar');
@@ -63,6 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // ---------- 加载列表数据 ----------
+  // 主要功能：按当前状态（分类/排序/页码）请求接口并渲染店铺列表与分页
   async function jjnLoad() {
     const { categoryId, sort, page, size } = jjnState;
     const res = await jjnApi.get(`/api/shops/list?categoryId=${categoryId}&sort=${sort}&page=${page}&size=${size}`);

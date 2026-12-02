@@ -1,9 +1,11 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * 个人中心脚本：登录态渲染、统计、退出登录
  */
 'use strict';
 
+// 主要功能：渲染个人信息、收藏/评价统计，管理员显示后台入口，绑定退出登录
 document.addEventListener('DOMContentLoaded', async () => {
   const nicknameEl = document.getElementById('jjnNickname');
   const usernameEl = document.getElementById('jjnUsername');
@@ -40,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('jjnDays').textContent = stats.data.days;
   }
 
-  // 退出登录
+  // 主要功能：退出登录——调用注销接口并清除本地登录态后刷新
   logoutBtn.addEventListener('click', async () => {
     if (!confirm('确定退出登录吗？')) return;
     await jjnApi.post('/api/user/logout');

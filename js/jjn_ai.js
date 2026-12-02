@@ -1,5 +1,6 @@
 /**
  * 姓名：冀佳宁  学号：24002120625  时间：2026-12
+ * 使用大模型：GLM（Trae 内置）
  * AI 美食推荐页脚本（LLM 调用）
  * 调用目的：根据用户口味/预算偏好，从站内店铺数据中智能筛选并生成推荐语
  * 实现方式：前端将站内店铺数据（名称/分类/评分/人均/标签）作为上下文，
@@ -8,6 +9,7 @@
  */
 'use strict';
 
+// 主要功能：初始化 AI 对话页，绑定发送事件并处理 LLM/本地规则推荐主流程
 document.addEventListener('DOMContentLoaded', () => {
   const chatEl = document.getElementById('jjnAiChat');
   const inputEl = document.getElementById('jjnAiInput');
@@ -23,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!JJN_LLM_CONFIG.key) tipEl.textContent = '提示：未配置大模型密钥，当前使用本地智能规则推荐（配置后可体验 LLM 生成）';
 
   // ---------- 消息渲染 ----------
+  // 主要功能：向聊天区追加一条消息气泡并滚动到底部
   function jjnAddMsg(text, role = 'user') {
     const div = document.createElement('div');
     div.className = `jjn_ai_msg jjn_ai_msg_${role}`;
@@ -31,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatEl.scrollTop = chatEl.scrollHeight;
     return div;
   }
+  // 主要功能：在消息气泡内追加可点击跳转详情页的店铺卡片
   function jjnAddShops(msgEl, shops) {
     shops.forEach(s => {
       const a = document.createElement('a');
@@ -46,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     chatEl.scrollTop = chatEl.scrollHeight;
   }
+  // 主要功能：显示"正在挑选"加载中气泡
   function jjnLoading() {
     const div = jjnAddMsg('觅食 AI 正在为你挑选…', 'bot');
     div.classList.add('jjn_loading');
@@ -53,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---------- 本地规则推荐（降级方案，也用于抽取候选店铺） ----------
+  // 主要功能：本地规则推荐——按口味关键词映射分类 + 预算过滤 + 综合评分排序取前 3
   function jjnLocalPick(msg, allShops) {
     const kw = msg.toLowerCase();
     // 关键词 -> 分类映射
@@ -81,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---------- 主流程 ----------
+  // 主要功能：提问主流程——拉取店铺候选，优先 LLM 生成推荐语，失败降级本地规则
   async function jjnAsk() {
     const msg = inputEl.value.trim();
     if (!msg) return;

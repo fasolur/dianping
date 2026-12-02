@@ -5,6 +5,7 @@
 - 作者：冀佳宁（jjn）
 - 学号：24002120625
 - 课程：高级网页设计I 三级项目
+- 使用大模型：GLM（Trae 内置）
 - 后端路径：A（Node.js Express + SQLite，使用 node:sqlite 内置模块）
 
 ## 命名约定
@@ -45,6 +46,8 @@ Dianping/
 - 字符串使用模板字面量（`` ` ``），DOM 操作使用 querySelector / dataset / classList
 - 接口响应统一格式：`{ "code": 0, "message": "ok", "data": { ... } }`
 - 每个 HTML/CSS/JS 文件头部注释包含：姓名、学号、时间
+- 每个 JS 函数上方添加 `// 主要功能：…` 注释，说明该函数职责
+- 文件头部注明「使用大模型：GLM（Trae 内置）」
 
 ## 提交约定
 - Git 提交信息使用 Conventional Commits 前缀：feat / fix / docs / style / chore
