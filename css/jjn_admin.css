@@ -1,0 +1,178 @@
+/* 姓名：冀佳宁  学号：24002120625  时间：2026-12
+   觅食点评 - 后台管理样式（类名以 jjn_ 开头） */
+
+:root {
+  --jjn-dark: #2b2f3a;
+  --jjn-darker: #22252e;
+  --jjn-primary: #ffc300;
+  --jjn-blue: #409eff;
+  --jjn-green: #07c160;
+  --jjn-red: #fa5151;
+  --jjn-bg: #f0f2f5;
+  --jjn-line: #e8e8e8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body.jjn_admin_body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--jjn-bg); color: #333; font-size: 14px;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; border: none; cursor: pointer; background: none; }
+input, select, textarea { font-family: inherit; font-size: inherit; outline: none; border: none; }
+table { border-collapse: collapse; width: 100%; }
+
+.jjn_icon { width: 20px; height: 20px; fill: currentColor; vertical-align: -4px; flex-shrink: 0; }
+
+/* ---------- 侧边栏 ---------- */
+.jjn_side {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 200px;
+  background: var(--jjn-dark); color: #aeb2bd;
+  display: flex; flex-direction: column; z-index: 10;
+}
+.jjn_side_logo {
+  color: #fff; font-size: 18px; text-align: center;
+  padding: 22px 0 18px; border-bottom: 1px solid var(--jjn-darker);
+}
+.jjn_side_nav { flex: 1; padding: 10px 0; }
+.jjn_side_item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 22px; font-size: 14px;
+  border-left: 3px solid transparent;
+  transition: background 0.3s ease;
+}
+.jjn_side_item:hover { background: var(--jjn-darker); }
+.jjn_side_item.jjn_on {
+  background: var(--jjn-darker); color: var(--jjn-primary);
+  border-left-color: var(--jjn-primary);
+}
+.jjn_side_back {
+  text-align: center; padding: 14px; font-size: 13px;
+  border-top: 1px solid var(--jjn-darker);
+  transition: color 0.3s ease;
+}
+.jjn_side_back:hover { color: #fff; }
+
+/* ---------- 主区域 ---------- */
+.jjn_admin_main { margin-left: 200px; padding: 0 20px 30px; }
+.jjn_admin_top {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; margin: 0 -20px 18px; padding: 14px 22px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.jjn_admin_top h2 { font-size: 17px; }
+.jjn_admin_user { display: flex; align-items: center; gap: 12px; }
+.jjn_admin_user span { color: #666; }
+
+/* ---------- 统计卡片 ---------- */
+.jjn_stat_cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.jjn_stat_card {
+  background: #fff; border-radius: 8px; padding: 18px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.jjn_stat_card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 21, 41, 0.1); }
+.jjn_stat_icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 24px;
+}
+.jjn_stat_icon .jjn_icon { width: 26px; height: 26px; }
+.jjn_stat_num { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.jjn_stat_label { font-size: 12px; color: #999; }
+
+/* ---------- 图表 ---------- */
+.jjn_chart_row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.jjn_chart_card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0, 21, 41, 0.06); }
+.jjn_chart_card h3 { font-size: 15px; margin-bottom: 10px; }
+.jjn_chart_box { height: 260px; }
+
+/* ---------- 工具栏 ---------- */
+.jjn_toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+.jjn_toolbar_search { display: flex; gap: 8px; }
+.jjn_toolbar_search input {
+  background: #fff; border: 1px solid #ddd; border-radius: 6px;
+  padding: 8px 12px; width: 220px;
+}
+.jjn_toolbar_search input:focus { border-color: var(--jjn-primary); }
+
+/* ---------- 表格 ---------- */
+.jjn_table_card { background: #fff; border-radius: 8px; padding: 6px 16px 16px; box-shadow: 0 1px 4px rgba(0, 21, 41, 0.06); }
+.jjn_table th {
+  text-align: left; font-size: 13px; color: #999; font-weight: 600;
+  padding: 12px 10px; border-bottom: 2px solid var(--jjn-line);
+  white-space: nowrap;
+}
+.jjn_table td {
+  padding: 11px 10px; border-bottom: 1px solid var(--jjn-line);
+  font-size: 13px; max-width: 260px;
+}
+.jjn_table tr { transition: background 0.2s ease; }
+.jjn_table tbody tr:hover { background: #fafafa; }
+.jjn_table .jjn_td_name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jjn_table .jjn_td_content {
+  color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;
+}
+.jjn_op_btns { display: flex; gap: 6px; white-space: nowrap; }
+.jjn_op_btn { font-size: 12px; padding: 4px 10px; border-radius: 4px; color: #fff; transition: opacity 0.2s; }
+.jjn_op_btn:hover { opacity: 0.8; }
+.jjn_op_edit { background: var(--jjn-blue); }
+.jjn_op_del { background: var(--jjn-red); }
+.jjn_badge {
+  display: inline-block; font-size: 11px; padding: 2px 8px;
+  border-radius: 10px; background: #f0f9eb; color: var(--jjn-green);
+}
+.jjn_badge.jjn_badge_admin { background: #fdf6ec; color: #e6a23c; }
+
+/* ---------- 分页 ---------- */
+.jjn_pager_admin { display: flex; justify-content: flex-end; }
+.jjn_pager_btn { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 6px 12px; font-size: 13px; color: #666; }
+.jjn_pager_btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.jjn_pager_btn:not(:disabled):hover { border-color: var(--jjn-primary); color: var(--jjn-primary); }
+.jjn_pager_info { font-size: 13px; color: #666; }
+
+/* ---------- 按钮 ---------- */
+.jjn_btn { border-radius: 6px; padding: 8px 18px; font-size: 13px; background: #eee; transition: opacity 0.2s, transform 0.1s; }
+.jjn_btn:active { transform: scale(0.97); }
+.jjn_btn_primary { background: var(--jjn-primary); color: #222; font-weight: 600; }
+.jjn_btn_success { background: var(--jjn-green); color: #fff; }
+.jjn_btn_small { padding: 5px 14px; font-size: 12px; }
+
+/* ---------- 弹窗 ---------- */
+.jjn_modal_mask {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0, 0, 0, 0.45);
+  display: none; align-items: center; justify-content: center;
+}
+.jjn_modal_mask.jjn_show { display: flex; }
+.jjn_modal {
+  background: #fff; border-radius: 10px; width: 480px; max-width: 92vw;
+  max-height: 86vh; overflow-y: auto; padding: 20px 22px;
+  animation: jjn_modal_in 0.25s ease;
+}
+.jjn_modal_small { width: 380px; }
+@keyframes jjn_modal_in { from { opacity: 0; transform: translateY(20px); } }
+.jjn_modal_title { font-size: 16px; margin-bottom: 16px; }
+.jjn_form_item { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.jjn_form_item label { width: 120px; font-size: 13px; color: #666; flex-shrink: 0; }
+.jjn_form_item input, .jjn_form_item select, .jjn_form_item textarea {
+  flex: 1; border: 1px solid #ddd; border-radius: 6px; padding: 8px 10px; font-size: 13px;
+}
+.jjn_form_item input:focus, .jjn_form_item select:focus, .jjn_form_item textarea:focus { border-color: var(--jjn-primary); }
+.jjn_form_row2 { display: flex; gap: 12px; }
+.jjn_form_row2 .jjn_form_item { flex: 1; }
+.jjn_form_error { color: var(--jjn-red); font-size: 12px; min-height: 18px; }
+.jjn_modal_btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+/* ---------- 响应式（后台窄屏侧栏收窄） ---------- */
+@media (max-width: 900px) {
+  .jjn_side { width: 64px; }
+  .jjn_side_logo { font-size: 12px; padding: 20px 0 14px; }
+  .jjn_side_item span { display: none; }
+  .jjn_side_item { justify-content: center; padding: 14px 0; }
+  .jjn_side_back { font-size: 11px; }
+  .jjn_admin_main { margin-left: 64px; }
+  .jjn_stat_cards { grid-template-columns: repeat(2, 1fr); }
+  .jjn_chart_row { grid-template-columns: 1fr; }
+}
