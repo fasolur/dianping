@@ -1,0 +1,421 @@
+/* 姓名：冀佳宁  学号：24002120625  时间：2026-12
+   觅食点评 - 前台样式（仿大众点评移动端）
+   类名统一以 jjn_ 开头，布局使用 Flex/Grid，移动端优先 */
+
+:root {
+  --jjn-yellow: #ffd161;
+  --jjn-yellow-dark: #ffc300;
+  --jjn-red: #ff4d2e;
+  --jjn-orange: #ff6633;
+  --jjn-text: #222;
+  --jjn-text2: #666;
+  --jjn-text3: #999;
+  --jjn-bg: #f5f5f5;
+  --jjn-white: #fff;
+  --jjn-line: #eee;
+  --jjn-star: #ffaa00;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.jjn_body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--jjn-bg);
+  color: var(--jjn-text);
+  font-size: 14px;
+  line-height: 1.5;
+  padding-bottom: 60px;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; border: none; cursor: pointer; background: none; }
+input, textarea, select { font-family: inherit; font-size: inherit; outline: none; border: none; }
+
+/* ---------- 图标 ---------- */
+.jjn_icon {
+  width: 20px; height: 20px;
+  fill: currentColor;
+  vertical-align: -4px;
+  flex-shrink: 0;
+}
+.jjn_icon_big { width: 56px; height: 56px; color: #ddd; }
+
+/* ---------- 页头 ---------- */
+.jjn_header {
+  position: sticky; top: 0; z-index: 100;
+  background: linear-gradient(135deg, var(--jjn-yellow), var(--jjn-yellow-dark));
+  padding: 10px 12px;
+  transition: box-shadow 0.3s ease;
+}
+.jjn_header.jjn_stuck { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); }
+.jjn_header_top { display: flex; align-items: center; gap: 10px; }
+.jjn_city { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.jjn_search_box {
+  flex: 1; display: flex; align-items: center; gap: 6px;
+  background: var(--jjn-white); border-radius: 16px;
+  padding: 7px 12px; color: var(--jjn-text3);
+}
+.jjn_search_box input { flex: 1; background: none; }
+.jjn_header_user { color: var(--jjn-text); }
+.jjn_page_title { font-size: 17px; font-weight: 700; flex: 1; text-align: center; }
+.jjn_back { padding: 4px 8px 4px 0; }
+.jjn_header_space { width: 28px; }
+.jjn_sub_search {
+  flex: 1; display: flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.9); border-radius: 16px;
+  padding: 7px 12px; color: var(--jjn-text3); font-size: 13px;
+}
+.jjn_search_input_box {
+  flex: 1; display: flex; align-items: center; gap: 6px;
+  background: var(--jjn-white); border-radius: 16px; padding: 4px 4px 4px 12px;
+}
+.jjn_search_input_box input { flex: 1; background: none; }
+.jjn_search_go {
+  background: var(--jjn-yellow-dark); color: var(--jjn-text);
+  border-radius: 14px; padding: 5px 12px; font-weight: 600;
+}
+
+/* 首页 canvas 动画层 */
+#jjnCanvas {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0.5;
+}
+
+/* ---------- 分类导航 ---------- */
+.jjn_category_nav {
+  background: var(--jjn-white);
+  padding: 14px 6px 10px;
+  overflow-x: auto;
+}
+.jjn_category_list {
+  display: flex; gap: 4px; min-width: max-content; padding: 0 6px;
+}
+.jjn_category_item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 72px; padding: 8px 0; border-radius: 10px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.jjn_category_item:active { transform: scale(0.92); }
+.jjn_cat_icon {
+  width: 46px; height: 46px; border-radius: 50% 50% 50% 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 20px;
+}
+.jjn_cat_icon .jjn_icon { width: 24px; height: 24px; }
+.jjn_category_item span { font-size: 12px; color: var(--jjn-text2); }
+
+/* ---------- 轮播图 ---------- */
+.jjn_banner {
+  margin: 10px 12px; border-radius: 12px; overflow: hidden;
+  position: relative; background: #ddd;
+}
+.jjn_banner_wrap { display: flex; transition: transform 0.5s ease; }
+.jjn_banner_wrap img {
+  width: 100%; flex-shrink: 0; display: block; aspect-ratio: 750 / 340; object-fit: cover;
+}
+.jjn_banner_dots {
+  position: absolute; bottom: 8px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 6px;
+}
+.jjn_banner_dots span {
+  width: 6px; height: 6px; border-radius: 3px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+.jjn_banner_dots span.jjn_on {
+  width: 16px; background: #fff;
+  animation: jjn_breath 1.5s ease infinite;
+}
+@keyframes jjn_breath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0); }
+}
+
+/* ---------- 区块 ---------- */
+.jjn_section { background: var(--jjn-white); margin: 10px 0; padding: 14px 12px; }
+.jjn_section_title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.jjn_section_head { display: flex; justify-content: space-between; align-items: center; }
+.jjn_clear_history { color: var(--jjn-text3); font-size: 12px; }
+
+/* tab 选项卡 */
+.jjn_tabs { display: flex; gap: 18px; margin-bottom: 12px; }
+.jjn_tab { font-size: 15px; color: var(--jjn-text2); padding-bottom: 6px; position: relative; }
+.jjn_tab.jjn_active { color: var(--jjn-text); font-weight: 700; }
+.jjn_tab.jjn_active::after {
+  content: ""; position: absolute; left: 25%; right: 25%; bottom: 0;
+  height: 3px; border-radius: 2px; background: var(--jjn-yellow-dark);
+  animation: jjn_slidein 0.3s ease;
+}
+@keyframes jjn_slidein { from { left: 50%; right: 50%; } to { left: 25%; right: 25%; } }
+
+/* 店铺卡片列表 */
+.jjn_shop_list { display: flex; flex-direction: column; }
+.jjn_shop_item {
+  display: flex; gap: 10px; padding: 12px 0;
+  border-bottom: 1px solid var(--jjn-line);
+  opacity: 0; transform: translateY(14px);
+  animation: jjn_fadeup 0.45s ease forwards;
+}
+@keyframes jjn_fadeup { to { opacity: 1; transform: translateY(0); } }
+.jjn_shop_item:last-child { border-bottom: none; }
+.jjn_shop_img {
+  width: 92px; height: 70px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
+  background: #eee;
+}
+.jjn_shop_info_box { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.jjn_shop_info_name {
+  font-size: 15px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.jjn_shop_meta { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.jjn_stars { color: var(--jjn-star); letter-spacing: 1px; font-size: 12px; }
+.jjn_score { color: var(--jjn-red); font-weight: 700; }
+.jjn_price { color: var(--jjn-text2); }
+.jjn_price em { font-style: normal; color: var(--jjn-orange); font-weight: 700; }
+.jjn_shop_tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.jjn_tag {
+  font-size: 11px; color: var(--jjn-orange);
+  background: #fff4ef; border: 1px solid #ffd9cc;
+  border-radius: 3px; padding: 0 5px;
+}
+.jjn_shop_extra {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--jjn-text3);
+}
+
+/* 列表页卡片（图片在上） */
+.jjn_list_page .jjn_shop_item { display: block; padding: 12px; margin-bottom: 10px; background: var(--jjn-white); border-radius: 10px; border-bottom: none; }
+.jjn_list_page .jjn_shop_img { width: 100%; height: 160px; }
+.jjn_list_page .jjn_shop_info_box { margin-top: 8px; }
+
+/* ---------- 最新评价 ---------- */
+.jjn_comment_list { display: flex; flex-direction: column; gap: 12px; }
+.jjn_comment_item { display: flex; gap: 10px; }
+.jjn_comment_avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--jjn-yellow), var(--jjn-orange));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+}
+.jjn_comment_body { flex: 1; min-width: 0; }
+.jjn_comment_user { font-size: 13px; font-weight: 600; }
+.jjn_comment_text { font-size: 13px; color: var(--jjn-text2); margin: 2px 0; }
+.jjn_comment_time { font-size: 11px; color: var(--jjn-text3); }
+
+/* ---------- 筛选与排序 ---------- */
+.jjn_filter_tabs {
+  display: flex; gap: 6px; margin-top: 10px;
+  overflow-x: auto; padding-bottom: 2px;
+}
+.jjn_filter_tabs .jjn_tab {
+  flex-shrink: 0; font-size: 13px;
+  background: rgba(255, 255, 255, 0.55); border-radius: 14px;
+  padding: 4px 14px;
+}
+.jjn_filter_tabs .jjn_tab.jjn_active { background: var(--jjn-white); }
+.jjn_filter_tabs .jjn_tab.jjn_active::after { display: none; }
+.jjn_sort_bar {
+  display: flex; background: var(--jjn-white);
+  padding: 0 8px; margin-bottom: 10px;
+  position: sticky; top: 92px; z-index: 90;
+}
+.jjn_sort_item {
+  flex: 1; text-align: center; padding: 11px 0;
+  font-size: 13px; color: var(--jjn-text2); position: relative;
+}
+.jjn_sort_item.jjn_active { color: var(--jjn-yellow-dark); font-weight: 700; }
+
+/* ---------- 分页 ---------- */
+.jjn_pager { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 16px 0; }
+.jjn_pager_btn {
+  background: var(--jjn-white); border-radius: 6px; padding: 7px 14px;
+  font-size: 13px; color: var(--jjn-text2);
+}
+.jjn_pager_btn:disabled { opacity: 0.4; }
+.jjn_pager_info { font-size: 13px; color: var(--jjn-text2); }
+
+/* ---------- 详情页 ---------- */
+.jjn_detail_gallery { position: relative; background: #ddd; }
+.jjn_detail_card { background: var(--jjn-white); margin: 10px 12px; border-radius: 10px; padding: 14px; }
+.jjn_card_title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.jjn_shop_name { font-size: 19px; font-weight: 700; }
+.jjn_shop_meta { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.jjn_shop_info { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.jjn_shop_info li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--jjn-text2); }
+.jjn_shop_info .jjn_icon { color: var(--jjn-text3); width: 17px; height: 17px; }
+.jjn_shop_intro { font-size: 13px; color: var(--jjn-text2); text-align: justify; }
+
+.jjn_shop_list_mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.jjn_shop_list_mini .jjn_shop_item {
+  display: block; background: var(--jjn-bg); border-radius: 8px;
+  padding: 8px; animation-delay: 0.1s;
+}
+.jjn_shop_list_mini .jjn_shop_img { width: 100%; height: 84px; }
+.jjn_shop_list_mini .jjn_shop_info_name { font-size: 13px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* 评论表单 */
+.jjn_comment_form { background: var(--jjn-bg); border-radius: 8px; padding: 10px; margin-bottom: 14px; }
+.jjn_comment_form .jjn_form_row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 8px; }
+.jjn_comment_form textarea {
+  width: 100%; background: var(--jjn-white); border-radius: 6px;
+  padding: 8px; font-size: 13px; min-height: 64px; resize: vertical; margin-bottom: 8px;
+}
+.jjn_rate { display: flex; gap: 2px; }
+.jjn_rate span { cursor: pointer; color: #ddd; font-size: 18px; transition: transform 0.2s ease, color 0.2s ease; }
+.jjn_rate span.jjn_lit { color: var(--jjn-star); }
+.jjn_rate span:active { transform: scale(1.3); }
+
+/* 收藏悬浮按钮 */
+.jjn_fav_btn {
+  position: fixed; right: 14px; bottom: 80px; z-index: 99;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--jjn-white); color: var(--jjn-text3);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+  font-size: 10px; transition: transform 0.3s ease;
+}
+.jjn_fav_btn .jjn_icon { width: 20px; height: 20px; }
+.jjn_fav_btn.jjn_faved { color: var(--jjn-star); }
+.jjn_fav_btn.jjn_pop { animation: jjn_pop 0.4s ease; }
+@keyframes jjn_pop { 40% { transform: scale(1.35); } }
+
+/* ---------- 搜索页 ---------- */
+.jjn_history_tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.jjn_history_tag {
+  background: var(--jjn-white); border-radius: 14px;
+  padding: 5px 14px; font-size: 12px; color: var(--jjn-text2);
+  transition: background 0.3s ease;
+}
+.jjn_history_tag:active { background: var(--jjn-yellow); }
+.jjn_empty { text-align: center; padding: 60px 0 30px; color: var(--jjn-text3); }
+.jjn_empty p { margin: 10px 0 16px; }
+
+/* ---------- 登录注册 ---------- */
+.jjn_auth_body {
+  background: linear-gradient(160deg, var(--jjn-yellow) 0%, #ffe9b0 40%, var(--jjn-bg) 100%);
+  min-height: 100vh; padding-bottom: 0;
+}
+.jjn_auth_main { padding: 56px 28px 0; }
+.jjn_auth_logo { text-align: center; margin-bottom: 30px; }
+.jjn_auth_logo h1 { font-size: 24px; margin-top: 10px; }
+.jjn_auth_logo p { font-size: 13px; color: var(--jjn-text2); margin-top: 4px; }
+.jjn_icon_logo { width: 64px; height: 64px; color: var(--jjn-text); }
+.jjn_form { background: var(--jjn-white); border-radius: 14px; padding: 22px 18px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06); }
+.jjn_form_item {
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--jjn-line); padding: 10px 2px;
+}
+.jjn_form_item input, .jjn_form_item select, .jjn_form_item textarea { flex: 1; background: none; }
+.jjn_form_item .jjn_icon { color: var(--jjn-text3); width: 18px; height: 18px; }
+.jjn_form_item label { width: 92px; font-size: 13px; color: var(--jjn-text2); flex-shrink: 0; }
+.jjn_form_error { color: var(--jjn-red); font-size: 12px; min-height: 18px; padding: 2px 2px 0; }
+.jjn_form_tip { text-align: center; font-size: 13px; color: var(--jjn-text2); margin-top: 14px; }
+.jjn_form_tip a { color: var(--jjn-orange); font-weight: 600; }
+.jjn_auth_back { display: block; text-align: center; margin-top: 26px; color: var(--jjn-text2); font-size: 13px; }
+
+/* ---------- 按钮 ---------- */
+.jjn_btn {
+  border-radius: 8px; padding: 9px 20px; font-size: 14px;
+  background: #eee; color: var(--jjn-text);
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+.jjn_btn:active { transform: scale(0.96); }
+.jjn_btn_primary { background: linear-gradient(90deg, var(--jjn-yellow-dark), var(--jjn-yellow)); font-weight: 700; }
+.jjn_btn_success { background: #07c160; color: #fff; font-weight: 600; }
+.jjn_btn_danger { background: #fa5151; color: #fff; }
+.jjn_btn_block { width: 100%; padding: 12px; font-size: 16px; border-radius: 22px; }
+.jjn_btn_small { padding: 5px 14px; font-size: 12px; border-radius: 14px; }
+
+/* ---------- 个人中心 ---------- */
+.jjn_profile_card {
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(135deg, var(--jjn-yellow), var(--jjn-orange));
+  margin: 12px; border-radius: 12px; padding: 20px 16px; color: #fff;
+}
+.jjn_avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex; align-items: center; justify-content: center;
+}
+.jjn_avatar .jjn_icon { width: 28px; height: 28px; }
+.jjn_profile_info { flex: 1; }
+.jjn_profile_info h2 { font-size: 18px; }
+.jjn_profile_info p { font-size: 12px; opacity: 0.85; }
+.jjn_profile_card .jjn_btn { background: rgba(255, 255, 255, 0.9); }
+.jjn_profile_stats {
+  display: flex; background: var(--jjn-white);
+  margin: 0 12px 12px; border-radius: 12px; padding: 14px 0;
+}
+.jjn_stat_item { flex: 1; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.jjn_stat_item strong { font-size: 18px; }
+.jjn_stat_item span { font-size: 12px; color: var(--jjn-text3); }
+.jjn_menu_card { background: var(--jjn-white); margin: 0 12px 12px; border-radius: 12px; overflow: hidden; }
+.jjn_menu_item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px; border-bottom: 1px solid var(--jjn-line);
+  font-size: 14px; width: 100%; text-align: left;
+  transition: background 0.3s ease;
+}
+.jjn_menu_item:last-child { border-bottom: none; }
+.jjn_menu_item:active { background: var(--jjn-bg); }
+.jjn_menu_item .jjn_icon { color: var(--jjn-orange); }
+.jjn_menu_item .jjn_arrow { color: #ccc; margin-left: auto; width: 16px; height: 16px; }
+.jjn_menu_item.jjn_admin_link .jjn_icon { color: var(--jjn-red); }
+.jjn_menu_btn { background: none; color: var(--jjn-red); justify-content: center; }
+
+/* ---------- 返回顶部 ---------- */
+.jjn_backtop {
+  position: fixed; right: 14px; bottom: 140px; z-index: 98;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--jjn-white); color: var(--jjn-text2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+.jjn_backtop.jjn_show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* ---------- 页脚 ---------- */
+.jjn_footer { text-align: center; padding: 24px 0 16px; color: var(--jjn-text3); font-size: 12px; }
+
+/* ---------- 底部导航 ---------- */
+.jjn_tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+  display: flex; background: var(--jjn-white);
+  border-top: 1px solid var(--jjn-line);
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+}
+.jjn_tabbar_item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; color: var(--jjn-text3);
+  transition: color 0.3s ease;
+}
+.jjn_tabbar_item.jjn_on { color: var(--jjn-yellow-dark); font-weight: 600; }
+
+/* ---------- AI 页 ---------- */
+.jjn_ai_main { display: flex; flex-direction: column; min-height: calc(100vh - 130px); }
+.jjn_ai_chat { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.jjn_ai_msg {
+  max-width: 82%; padding: 10px 12px; border-radius: 12px;
+  font-size: 13px; line-height: 1.6;
+  opacity: 0; animation: jjn_fadeup 0.4s ease forwards;
+  white-space: pre-wrap;
+}
+.jjn_ai_msg_bot { align-self: flex-start; background: var(--jjn-white); border-top-left-radius: 3px; }
+.jjn_ai_msg_user { align-self: flex-end; background: linear-gradient(120deg, var(--jjn-yellow-dark), var(--jjn-yellow)); border-top-right-radius: 3px; }
+.jjn_ai_msg_bot.jjn_loading { color: var(--jjn-text3); }
+.jjn_ai_msg .jjn_ai_shop {
+  display: flex; gap: 8px; margin-top: 8px; padding: 8px;
+  background: var(--jjn-bg); border-radius: 8px;
+}
+.jjn_ai_msg .jjn_ai_shop img { width: 64px; height: 48px; border-radius: 6px; object-fit: cover; }
+.jjn_ai_msg .jjn_ai_shop_name { font-weight: 600; font-size: 13px; }
+.jjn_ai_msg .jjn_ai_shop_meta { font-size: 11px; color: var(--jjn-text3); }
+.jjn_ai_input_bar {
+  display: flex; gap: 8px; padding: 10px 12px;
+  background: var(--jjn-white); border-top: 1px solid var(--jjn-line);
+}
+.jjn_ai_input_bar input {
+  flex: 1; background: var(--jjn-bg); border-radius: 18px; padding: 9px 14px;
+}
+.jjn_ai_tip { text-align: center; font-size: 11px; color: var(--jjn-text3); padding: 8px 0 14px; }

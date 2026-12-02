@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 340">
+  <defs>
+    <linearGradient id="bg0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6B35"/>
+      <stop offset="1" stop-color="#FFB627"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="340" fill="url(#bg0)"/>
+  <circle cx="640" cy="60" r="140" fill="#FFF" opacity="0.1"/>
+  <circle cx="120" cy="300" r="90" fill="#FFF" opacity="0.08"/>
+  
+      <ellipse cx="560" cy="210" rx="95" ry="28" fill="rgba(0,0,0,0.12)"/>
+      <circle cx="560" cy="170" r="85" fill="#8B0000"/>
+      <circle cx="560" cy="170" r="72" fill="#B22222"/>
+      <circle cx="530" cy="170" r="30" fill="#FFF3E0" opacity="0.9"/>
+      <circle cx="590" cy="170" r="30" fill="#D62828"/>
+      <circle cx="530" cy="170" r="12" fill="#FFF"/>
+      <circle cx="590" cy="170" r="12" fill="#8B0000"/>
+      <rect x="552" y="50" width="16" height="45" rx="8" fill="#8B0000"/>
+      <path d="M 552 52 q 8 -18 16 0" stroke="#FFD166" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g opacity="0.95">
+    <rect x="70" y="110" width="70" height="12" rx="6" fill="#FFF" opacity="0.9"/>
+    <rect x="70" y="140" width="180" height="26" rx="13" fill="#FFF" opacity="0.95"/>
+    <rect x="70" y="185" width="130" height="12" rx="6" fill="#FFF" opacity="0.7"/>
+    <circle cx="78" cy="225" r="5" fill="#FFF" opacity="0.7"/>
+    <circle cx="96" cy="225" r="5" fill="#FFF" opacity="0.7"/>
+    <circle cx="114" cy="225" r="5" fill="#FFF" opacity="0.7"/>
+  </g>
+</svg>

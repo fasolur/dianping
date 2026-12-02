@@ -1,0 +1,40 @@
+<!-- 姓名：冀佳宁  学号：24002120625  时间：2026-12 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>觅食点评 - 登录</title>
+  <link rel="stylesheet" href="css/jjn.css">
+</head>
+<body class="jjn_body jjn_auth_body">
+  <main class="jjn_auth_main">
+    <div class="jjn_auth_logo">
+      <svg class="jjn_icon jjn_icon_logo"><use href="fonts/jjn_icons.svg#jjn-food"></use></svg>
+      <h1>觅食点评</h1>
+      <p>发现身边的好味道</p>
+    </div>
+
+    <!-- 登录表单（表单校验效果见 jjn_login.js） -->
+    <form class="jjn_form" id="jjnLoginForm" novalidate>
+      <div class="jjn_form_item">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-user"></use></svg>
+        <input type="text" id="jjnLoginName" placeholder="用户名" autocomplete="username">
+      </div>
+      <p class="jjn_form_error" id="jjnLoginNameErr"></p>
+      <div class="jjn_form_item">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-lock"></use></svg>
+        <input type="password" id="jjnLoginPwd" placeholder="密码" autocomplete="current-password">
+      </div>
+      <p class="jjn_form_error" id="jjnLoginPwdErr"></p>
+      <button type="submit" class="jjn_btn jjn_btn_primary jjn_btn_block">登 录</button>
+      <p class="jjn_form_tip">还没有账号？<a href="register.html">立即注册</a></p>
+    </form>
+
+    <a href="index.html" class="jjn_auth_back">先逛逛 &gt;</a>
+  </main>
+
+  <script src="js/jjn_common.js"></script>
+  <script src="js/jjn_login.js"></script>
+</body>
+</html>

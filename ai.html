@@ -1,0 +1,61 @@
+<!-- 姓名：冀佳宁  学号：24002120625  时间：2026-12 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>觅食点评 - AI 美食推荐</title>
+  <link rel="stylesheet" href="css/jjn.css">
+</head>
+<body class="jjn_body">
+  <!-- 页头 -->
+  <header class="jjn_header jjn_header_sub">
+    <div class="jjn_header_top">
+      <a href="index.html" class="jjn_back">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-left"></use></svg>
+      </a>
+      <h1 class="jjn_page_title">AI 美食推荐</h1>
+      <span class="jjn_header_space"></span>
+    </div>
+  </header>
+
+  <!-- 主体：LLM 对话式推荐 -->
+  <main class="jjn_ai_main">
+    <div class="jjn_ai_chat" id="jjnAiChat">
+      <div class="jjn_ai_msg jjn_ai_msg_bot">
+        你好，我是觅食 AI 助手 🍜 告诉我你的口味偏好、预算或位置，我来推荐大连的好店！
+      </div>
+    </div>
+    <div class="jjn_ai_input_bar">
+      <input type="text" id="jjnAiInput" placeholder="例如：想吃辣的，人均50以内">
+      <button class="jjn_btn jjn_btn_primary" id="jjnAiSend">发送</button>
+    </div>
+    <p class="jjn_ai_tip" id="jjnAiTip">AI 推荐基于站内真实店铺数据生成</p>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="jjn_footer">
+    <p>觅食点评 · 高级网页设计I 三级项目</p>
+    <p>冀佳宁 24002120625 © 2026</p>
+  </footer>
+
+  <!-- 底部导航 -->
+  <nav class="jjn_tabbar">
+    <a href="index.html" class="jjn_tabbar_item">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-home"></use></svg><span>首页</span>
+    </a>
+    <a href="list.html" class="jjn_tabbar_item">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-list"></use></svg><span>分类</span>
+    </a>
+    <a href="ai.html" class="jjn_tabbar_item jjn_on">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-ai"></use></svg><span>AI推荐</span>
+    </a>
+    <a href="profile.html" class="jjn_tabbar_item">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-user"></use></svg><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/jjn_common.js"></script>
+  <script src="js/jjn_ai.js"></script>
+</body>
+</html>

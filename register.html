@@ -1,0 +1,50 @@
+<!-- 姓名：冀佳宁  学号：24002120625  时间：2026-12 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>觅食点评 - 注册</title>
+  <link rel="stylesheet" href="css/jjn.css">
+</head>
+<body class="jjn_body jjn_auth_body">
+  <main class="jjn_auth_main">
+    <div class="jjn_auth_logo">
+      <svg class="jjn_icon jjn_icon_logo"><use href="fonts/jjn_icons.svg#jjn-food"></use></svg>
+      <h1>注册账号</h1>
+      <p>加入觅食点评，发现身边好味道</p>
+    </div>
+
+    <!-- 注册表单：正则校验用户名/密码/手机号（见 jjn_register.js） -->
+    <form class="jjn_form" id="jjnRegisterForm" novalidate>
+      <div class="jjn_form_item">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-user"></use></svg>
+        <input type="text" id="jjnRegName" placeholder="用户名（3-12位字母数字下划线）" autocomplete="username">
+      </div>
+      <p class="jjn_form_error" id="jjnRegNameErr"></p>
+      <div class="jjn_form_item">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-lock"></use></svg>
+        <input type="password" id="jjnRegPwd" placeholder="密码（6-16位，含字母和数字）" autocomplete="new-password">
+      </div>
+      <p class="jjn_form_error" id="jjnRegPwdErr"></p>
+      <div class="jjn_form_item">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-lock"></use></svg>
+        <input type="password" id="jjnRegPwd2" placeholder="确认密码" autocomplete="new-password">
+      </div>
+      <p class="jjn_form_error" id="jjnRegPwd2Err"></p>
+      <div class="jjn_form_item">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-phone"></use></svg>
+        <input type="tel" id="jjnRegPhone" placeholder="手机号（选填）">
+      </div>
+      <p class="jjn_form_error" id="jjnRegPhoneErr"></p>
+      <button type="submit" class="jjn_btn jjn_btn_primary jjn_btn_block">注 册</button>
+      <p class="jjn_form_tip">已有账号？<a href="login.html">直接登录</a></p>
+    </form>
+
+    <a href="index.html" class="jjn_auth_back">先逛逛 &gt;</a>
+  </main>
+
+  <script src="js/jjn_common.js"></script>
+  <script src="js/jjn_register.js"></script>
+</body>
+</html>

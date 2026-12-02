@@ -1,0 +1,86 @@
+<!-- 姓名：冀佳宁  学号：24002120625  时间：2026-12 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>觅食点评 - 首页</title>
+  <link rel="stylesheet" href="css/jjn.css">
+</head>
+<body class="jjn_body">
+  <!-- 页头 -->
+  <header class="jjn_header" id="jjnHeader">
+    <div class="jjn_header_top">
+      <div class="jjn_city">大连</div>
+      <div class="jjn_search_box" id="jjnSearchBox">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-search"></use></svg>
+        <input type="text" id="jjnHomeSearch" placeholder="搜索店铺 / 美食" readonly>
+      </div>
+      <a href="login.html" class="jjn_header_user" id="jjnHeaderUser">
+        <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-user"></use></svg>
+      </a>
+    </div>
+    <canvas id="jjnCanvas"></canvas>
+  </header>
+
+  <!-- 主体 -->
+  <main class="jjn_main">
+    <!-- 分类导航 -->
+    <nav class="jjn_category_nav" id="jjnCategoryNav">
+      <ul class="jjn_category_list" id="jjnCategoryList"></ul>
+    </nav>
+
+    <!-- 轮播图 -->
+    <section class="jjn_banner">
+      <div class="jjn_banner_wrap" id="jjnBannerWrap"></div>
+      <div class="jjn_banner_dots" id="jjnBannerDots"></div>
+    </section>
+
+    <!-- tab 选项卡：推荐 / 热销 / 好评 -->
+    <section class="jjn_section">
+      <div class="jjn_tabs" id="jjnHomeTabs">
+        <span class="jjn_tab jjn_active" data-jjn-tab="hot">热销榜</span>
+        <span class="jjn_tab" data-jjn-tab="rating">好评榜</span>
+        <span class="jjn_tab" data-jjn-tab="new">新店</span>
+      </div>
+      <ul class="jjn_shop_list" id="jjnHomeShopList"></ul>
+    </section>
+
+    <!-- 最新评价 -->
+    <section class="jjn_section">
+      <h2 class="jjn_section_title">最新评价</h2>
+      <ul class="jjn_comment_list" id="jjnHomeComments"></ul>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="jjn_footer">
+    <p>觅食点评 · 高级网页设计I 三级项目</p>
+    <p>冀佳宁 24002120625 © 2026</p>
+  </footer>
+
+  <!-- 返回顶部 -->
+  <button class="jjn_backtop" id="jjnBackTop">
+    <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-top"></use></svg>
+  </button>
+
+  <!-- 底部导航 -->
+  <nav class="jjn_tabbar">
+    <a href="index.html" class="jjn_tabbar_item jjn_on">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-home"></use></svg><span>首页</span>
+    </a>
+    <a href="list.html" class="jjn_tabbar_item">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-list"></use></svg><span>分类</span>
+    </a>
+    <a href="ai.html" class="jjn_tabbar_item">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-ai"></use></svg><span>AI推荐</span>
+    </a>
+    <a href="profile.html" class="jjn_tabbar_item">
+      <svg class="jjn_icon"><use href="fonts/jjn_icons.svg#jjn-user"></use></svg><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/jjn_common.js"></script>
+  <script src="js/jjn_index.js"></script>
+</body>
+</html>
