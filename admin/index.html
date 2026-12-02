@@ -1,0 +1,76 @@
+<!-- 姓名：冀佳宁  学号：24002120625  时间：2026-12 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>觅食点评 - 后台仪表盘</title>
+  <link rel="stylesheet" href="css/jjn_admin.css">
+</head>
+<body class="jjn_admin_body">
+  <!-- 侧边栏 -->
+  <aside class="jjn_side">
+    <h1 class="jjn_side_logo">觅食后台</h1>
+    <nav class="jjn_side_nav">
+      <a href="index.html" class="jjn_side_item jjn_on">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-chart"></use></svg><span>仪表盘</span>
+      </a>
+      <a href="shops.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-food"></use></svg><span>店铺管理</span>
+      </a>
+      <a href="categories.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-list"></use></svg><span>分类管理</span>
+      </a>
+      <a href="comments.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-comment"></use></svg><span>评论管理</span>
+      </a>
+      <a href="users.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-user"></use></svg><span>用户管理</span>
+      </a>
+    </nav>
+    <a href="../index.html" class="jjn_side_back">返回前台</a>
+  </aside>
+
+  <!-- 主区域 -->
+  <main class="jjn_admin_main">
+    <header class="jjn_admin_top">
+      <h2>仪表盘</h2>
+      <div class="jjn_admin_user">
+        <span id="jjnAdminName">--</span>
+        <button class="jjn_btn jjn_btn_small" id="jjnAdminLogout">退出</button>
+      </div>
+    </header>
+
+    <!-- 统计卡片 -->
+    <section class="jjn_stat_cards" id="jjnStatCards"></section>
+
+    <!-- 图表：数据来自 /api/admin/stat/overview 接口 -->
+    <section class="jjn_chart_row">
+      <div class="jjn_chart_card">
+        <h3>各分类店铺数量</h3>
+        <div id="jjnChartCategory" class="jjn_chart_box"></div>
+      </div>
+      <div class="jjn_chart_card">
+        <h3>店铺评分分布</h3>
+        <div id="jjnChartRating" class="jjn_chart_box"></div>
+      </div>
+    </section>
+    <section class="jjn_chart_row">
+      <div class="jjn_chart_card">
+        <h3>近 7 天新增评价</h3>
+        <div id="jjnChartComment" class="jjn_chart_box"></div>
+      </div>
+      <div class="jjn_chart_card">
+        <h3>热门店铺 TOP5（按收藏）</h3>
+        <div id="jjnChartHot" class="jjn_chart_box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 本地 ECharts -->
+  <script src="js/jjn_echarts.min.js"></script>
+  <script src="../js/jjn_common.js"></script>
+  <script src="js/jjn_admin_common.js"></script>
+  <script src="js/jjn_dashboard.js"></script>
+</body>
+</html>

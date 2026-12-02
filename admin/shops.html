@@ -1,0 +1,107 @@
+<!-- 姓名：冀佳宁  学号：24002120625  时间：2026-12 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>觅食点评 - 店铺管理</title>
+  <link rel="stylesheet" href="css/jjn_admin.css">
+</head>
+<body class="jjn_admin_body">
+  <!-- 侧边栏 -->
+  <aside class="jjn_side">
+    <h1 class="jjn_side_logo">觅食后台</h1>
+    <nav class="jjn_side_nav">
+      <a href="index.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-chart"></use></svg><span>仪表盘</span>
+      </a>
+      <a href="shops.html" class="jjn_side_item jjn_on">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-food"></use></svg><span>店铺管理</span>
+      </a>
+      <a href="categories.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-list"></use></svg><span>分类管理</span>
+      </a>
+      <a href="comments.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-comment"></use></svg><span>评论管理</span>
+      </a>
+      <a href="users.html" class="jjn_side_item">
+        <svg class="jjn_icon"><use href="../fonts/jjn_icons.svg#jjn-user"></use></svg><span>用户管理</span>
+      </a>
+    </nav>
+    <a href="../index.html" class="jjn_side_back">返回前台</a>
+  </aside>
+
+  <!-- 主区域 -->
+  <main class="jjn_admin_main">
+    <header class="jjn_admin_top">
+      <h2>店铺管理</h2>
+      <div class="jjn_admin_user">
+        <span id="jjnAdminName">--</span>
+        <button class="jjn_btn jjn_btn_small" id="jjnAdminLogout">退出</button>
+      </div>
+    </header>
+
+    <!-- 搜索 + 新增 -->
+    <section class="jjn_toolbar">
+      <div class="jjn_toolbar_search">
+        <input type="text" id="jjnSearchKw" placeholder="按店铺名称搜索">
+        <button class="jjn_btn jjn_btn_primary" id="jjnSearchBtn">搜索</button>
+      </div>
+      <button class="jjn_btn jjn_btn_success" id="jjnAddBtn">+ 新增店铺</button>
+    </section>
+
+    <!-- 店铺表格 -->
+    <section class="jjn_table_card">
+      <table class="jjn_table">
+        <thead>
+          <tr>
+            <th>ID</th><th>店铺名称</th><th>分类</th><th>评分</th>
+            <th>人均(元)</th><th>月销</th><th>地址</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="jjnTableBody"></tbody>
+      </table>
+      <div class="jjn_pager jjn_pager_admin" id="jjnPager">
+        <button class="jjn_pager_btn" id="jjnPrevPage">上一页</button>
+        <span class="jjn_pager_info" id="jjnPageInfo">1 / 1</span>
+        <button class="jjn_pager_btn" id="jjnNextPage">下一页</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="jjn_modal_mask" id="jjnModalMask">
+    <div class="jjn_modal">
+      <h3 class="jjn_modal_title" id="jjnModalTitle">新增店铺</h3>
+      <form id="jjnShopForm" novalidate>
+        <div class="jjn_form_item"><label>店铺名称</label><input type="text" id="jjnShopName" required></div>
+        <div class="jjn_form_item"><label>分类</label>
+          <select id="jjnShopCategory"></select>
+        </div>
+        <div class="jjn_form_row2">
+          <div class="jjn_form_item"><label>评分(0-5)</label><input type="number" id="jjnShopRating" step="0.1" min="0" max="5" value="4.5"></div>
+          <div class="jjn_form_item"><label>人均(元)</label><input type="number" id="jjnShopPrice" min="0" value="50"></div>
+        </div>
+        <div class="jjn_form_row2">
+          <div class="jjn_form_item"><label>商区</label><input type="text" id="jjnShopArea"></div>
+          <div class="jjn_form_item"><label>月销</label><input type="number" id="jjnShopSales" min="0" value="0"></div>
+        </div>
+        <div class="jjn_form_item"><label>地址</label><input type="text" id="jjnShopAddress"></div>
+        <div class="jjn_form_item"><label>电话</label><input type="text" id="jjnShopPhone"></div>
+        <div class="jjn_form_item"><label>营业时间</label><input type="text" id="jjnShopHours"></div>
+        <div class="jjn_form_item"><label>标签(逗号分隔)</label><input type="text" id="jjnShopTags"></div>
+        <div class="jjn_form_item"><label>简介</label><textarea id="jjnShopIntro" rows="3"></textarea></div>
+        <p class="jjn_form_error" id="jjnShopFormErr"></p>
+        <div class="jjn_modal_btns">
+          <button type="button" class="jjn_btn" id="jjnModalCancel">取消</button>
+          <button type="submit" class="jjn_btn jjn_btn_primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/jjn_common.js"></script>
+  <script src="js/jjn_admin_common.js"></script>
+  <script src="js/jjn_shops.js"></script>
+</body>
+</html>
